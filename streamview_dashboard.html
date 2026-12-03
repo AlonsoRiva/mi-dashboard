@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamView Analytics · Dashboard EFT</title>
+<script>try{var _t=localStorage.getItem('sv-theme')}catch(e){}document.documentElement.dataset.theme=_t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<style>
+:root{color-scheme:light;--ink:#14202b;--mut:#44566a;--bg:#e9eff6;--glow:#cfe3f5;--line:#d6e0ea;--card:#fff;--bd:#8fa0b1;--bar:rgba(255,255,255,.92);--navbg:rgba(233,239,246,.92);--th:#f1f5fa;--hov:#f7fafd;--gbh:#eef4fa;--gbd:#b8c6d4;--hd:#0b3d5c;--m:#00527F;--s:#D55E00;--ac:#0b3d5c;--ac2:#0a2a45;--ac3:#13608a;--gold:#FFB800;--focus:#d55e00;--ok:#0b6b4f;--bad:#a4262c;--sh:0 1px 2px rgba(11,61,92,.06),0 10px 28px -14px rgba(11,61,92,.28)}
+:root[data-theme=dark]{color-scheme:dark;--ink:#e8eef5;--mut:#9fb2c6;--bg:#0b121b;--glow:#12304a;--line:#25364a;--card:#131d2a;--bd:#4a6076;--bar:rgba(17,26,38,.92);--navbg:rgba(11,18,27,.92);--th:#1a2738;--hov:#192536;--gbh:#1c2b3d;--gbd:#3a5068;--hd:#8fd0ff;--m:#4DB8FF;--s:#FF9F43;--ac:#1b6ea3;--ac2:#06101a;--ac3:#0f4a73;--gold:#FFC53D;--focus:#FFC53D;--ok:#4ad6a6;--bad:#ff8a8a;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.7)}
+body,header,.bar,nav,figure,.k,.info,.cc div{transition:background-color .25s,border-color .25s,color .25s}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 85% -10%,var(--glow) 0,transparent 60%),var(--bg);min-height:100vh}
+header{background:linear-gradient(120deg,var(--ac2) 0,var(--ac) 55%,var(--ac3) 100%);color:#fff;padding:22px 28px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,184,0,.28),transparent 65%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--ac2);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px -6px rgba(255,184,0,.7);flex:none}
+h1{font-size:23px;line-height:1.2;margin:0;letter-spacing:-.01em}header p{margin:3px 0 0;font-size:13px;opacity:.88}
+.hb2{position:relative;z-index:1}
+.bar{display:flex;flex-wrap:wrap;gap:12px;padding:14px 28px;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;font-weight:600;color:var(--mut);gap:4px}
+select,input,button{font:inherit;padding:7px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s,transform .15s}
+select:hover,input:hover{border-color:var(--m)}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+button:hover{background:#0f5278;transform:translateY(-1px)}
+button.g{background:var(--card);color:var(--hd);border-color:var(--gbd)}button.g:hover{background:var(--gbh);border-color:var(--ac)}
+header button.g{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}header button.g:hover{background:rgba(255,255,255,.24)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#st{padding:10px 28px;font-size:13px;color:var(--mut)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:4px 28px 14px}
+.k{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.k::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--m),var(--gold))}
+.k:hover{transform:translateY(-3px)}
+.k b{display:block;font-size:30px;line-height:1.1;margin-top:4px;color:var(--hd);letter-spacing:-.02em}.k span{font-size:12.5px;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 28px;position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:blur(8px)}
+nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+nav button:hover{border-color:var(--m);color:var(--m)}
+nav button[aria-selected=true]{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 6px 16px -8px rgba(11,61,92,.7)}
+main{padding:10px 28px 40px;max-width:none}
+.info{display:flex;flex-wrap:wrap;gap:4px 32px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);padding:12px 18px;border-radius:14px;margin-bottom:14px;box-shadow:var(--sh)}.info p{margin:0}.info b{color:var(--hd)}
+.ins{font-size:19px;line-height:1.4;font-weight:650;margin:0 0 16px;padding:16px 20px;border-radius:16px;color:#fff;background:linear-gradient(120deg,var(--ac2),var(--ac) 70%,var(--ac3));box-shadow:var(--sh)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+figure:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}h3{font-size:16px;margin:0;color:var(--hd)}
+.fh button{padding:3px 11px;font-size:12px;border-radius:999px}
+figcaption{font-size:12.5px;color:var(--mut);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}figcaption b{color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--th)}th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+th button{all:unset;cursor:pointer;font-weight:700;color:var(--hd)}tbody tr:hover td,table tr:hover td{background:var(--hov)}
+.wide{grid-column:1/-1;overflow-x:auto}.em{padding:34px;text-align:center;color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 5px 0 12px;vertical-align:-1px}
+svg rect.bar,svg rect.cell,svg rect.hb{transition:filter .15s}svg rect.bar:hover,svg rect.hb:hover,svg rect.cell:hover{filter:brightness(1.18) saturate(1.1)}
+svg circle{transition:r .12s}svg circle:hover{r:6}
+.pres{font-size:18px}.pres .bar{display:none}.pres .k b{font-size:38px}.pres h3{font-size:19px}.pres .ins{font-size:23px}
+@media print{.bar,nav,button,#st{display:none}body{background:#fff}figure,.k,.ins,.info{box-shadow:none}.ins{color:#14202b;background:#fff;border:1px solid var(--line)}}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes rise{from{transform:scaleY(0)}}@keyframes fadein{from{opacity:0}}@keyframes draw{from{stroke-dashoffset:1}}@keyframes view{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:no-preference){
+main>*{animation:view .45s cubic-bezier(.2,.7,.2,1) both}
+svg rect.bar{transform-box:fill-box;transform-origin:left center;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+svg rect.hb{transform-box:fill-box;transform-origin:center bottom;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+svg rect.cell{animation:fadein .7s both}
+svg circle{animation:fadein .8s both}
+svg polyline{stroke-dasharray:1;animation:draw 1.1s ease-out both}
+}
+#cs{padding:4px 28px 8px}.cb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cb>b{color:var(--hd)}#cbn{display:contents}
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}.cc:empty{display:none}.cc div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:13.5px}.cc b{display:block;color:var(--hd);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+@media print{#cs{display:none}}
+.cb button{transition:background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,transform .2s}
+.cb button.on{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 0 0 3px rgba(11,61,92,.18),0 8px 18px -8px rgba(11,61,92,.7)}
+.cc div.ex{border-style:dashed;border-top-style:solid}.cc .cau{grid-column:1/-1;margin:0;font-size:14px;background:none;border:0;padding:0}.cc .cau b{display:inline;text-transform:none;font-size:inherit;letter-spacing:0}
+.fc figure:not(.hl){display:none}.fc .info{display:none}
+figure.hl{position:relative;box-shadow:0 0 0 2px rgba(255,184,0,.95),0 0 28px 4px rgba(255,184,0,.4)}
+figure.hl::before{content:"Responde al caso";position:absolute;top:-11px;left:18px;background:var(--gold);color:var(--ac2);font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+@keyframes glow{from{box-shadow:0 0 0 2px rgba(255,184,0,.95),0 0 14px 2px rgba(255,184,0,.25)}to{box-shadow:0 0 0 2px rgba(255,184,0,.95),0 0 32px 7px rgba(255,184,0,.5)}}
+@media(prefers-reduced-motion:no-preference){figure.hl{animation:glow 2s ease-in-out infinite alternate}}
+
+.tl{all:unset;cursor:pointer;color:var(--hd);font-weight:600;border-bottom:1px dotted currentColor}.tl:hover{color:var(--m)}.tl:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}tr.clk{cursor:pointer}
+#rc{padding:6px 28px 48px;scroll-margin-top:64px}#rc:empty{display:none}
+.rbox{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:20px;padding:4px 20px 20px;box-shadow:var(--sh)}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:16px 0 8px}.rh h4{margin:0;font-size:15px;color:var(--hd)}.rh h4.big{font-size:19px}.rh span{font-size:12.5px;color:var(--mut)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rcd{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;font-weight:400;background:linear-gradient(160deg,var(--card),var(--th));color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--m);border-radius:16px;padding:13px 15px 14px;box-shadow:var(--sh);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .25s,border-color .25s}
+.rcd.sr{border-top-color:var(--s)}
+.rcd::before{content:"";position:absolute;inset:0;background:radial-gradient(230px circle at var(--mx,50%) var(--my,0%),rgba(255,184,0,.2),transparent 65%);opacity:0;transition:opacity .25s;pointer-events:none}
+.rcd>*{position:relative}
+.rcd:hover,.rcd:focus-visible{background:linear-gradient(160deg,var(--card),var(--th));box-shadow:0 18px 36px -16px rgba(0,0,0,.45),0 0 0 1px var(--gold);transform:perspective(700px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.rcd:hover::before,.rcd:focus-visible::before{opacity:1}
+.rcd b{font-size:16px;line-height:1.3}.rcd .mt{font-size:12.5px;color:var(--mut)}
+.rcd .st{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:12.5px;color:var(--mut)}.rcd .st span{white-space:nowrap}.rcd .st strong{font-size:24px;line-height:1.1;color:var(--hd);letter-spacing:-.02em}
+.rcd .go{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--hd);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}.rcd:hover .go,.rcd:focus-visible .go{opacity:1;transform:none}
+.bar2{display:block;align-self:stretch;height:7px;border-radius:99px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--c,linear-gradient(90deg,var(--m),var(--gold)));transform-origin:left}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--th);color:var(--hd);border:1px solid var(--line)}
+.chip.st-ver{background:transparent;border-style:dashed;color:var(--mut)}.chip.st-sub{background:var(--gold);color:#0a2a45;border-color:transparent}.chip.st-dub{background:transparent;color:var(--ok);border-color:var(--ok)}.chip.st-no{background:transparent;color:var(--bad);border-color:var(--bad)}
+.fg2{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{background:var(--card);color:var(--ink);border:1px solid var(--gbd);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}.seg button:hover{background:var(--gbh);transform:none}
+.seg button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}.seg button[data-es=sub][aria-pressed=true],.seg button[data-rf=sub][aria-pressed=true]{background:var(--gold);color:#0a2a45;border-color:var(--gold)}
+dialog#fi{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:0;width:min(720px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 40px 90px -24px rgba(0,0,0,.7),0 0 0 1px var(--line)}
+dialog#fi::backdrop{background:rgba(4,10,18,.66);backdrop-filter:blur(5px)}
+.fi-h{position:relative;overflow:hidden;color:#fff;padding:26px 26px 22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.fi-h.mv{background:linear-gradient(125deg,#041a2b 0,#00527F 55%,#2b9bd6 100%)}.fi-h.se{background:linear-gradient(125deg,#2c1300 0,#a84700 55%,#f08a2c 100%)}
+.fi-h::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,75%) var(--my,0px),rgba(255,255,255,.24),transparent 62%);pointer-events:none}
+.fi-h::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%);pointer-events:none}
+.fi-h>*{position:relative;z-index:1}
+.fi-yr{position:absolute;right:18px;bottom:-22px;font-size:128px;font-weight:800;line-height:1;letter-spacing:-.05em;opacity:.13;pointer-events:none;z-index:0}
+.fi-k{font-size:13px;opacity:.92}.fi-h h2{margin:0 44px 0 0;font-size:31px;line-height:1.12;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+.fi-h .chip{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.38)}
+.fi-x{position:absolute;top:14px;right:14px;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);color:#fff;z-index:3;backdrop-filter:blur(4px)}.fi-x:hover{background:rgba(255,255,255,.3)}
+.fi-b{padding:20px 26px 26px;display:grid;gap:16px}
+.fi-v{margin:0;border-left:5px solid var(--gold);background:var(--th);border-radius:12px;padding:11px 15px;font-size:14px;font-weight:600}
+.fi-top{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center}
+.ring{position:relative;width:132px;height:132px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9;stroke-linecap:round}.ring circle:hover{r:52}.ring .tr{stroke:currentColor;stroke-opacity:.14}.ring .rr{stroke-dasharray:326.7;stroke-dashoffset:var(--off)}
+.ring>div{text-align:center;line-height:1.05}.ring .rn{font-size:36px;font-weight:800;color:var(--hd);letter-spacing:-.03em}.ring small{display:block;font-size:11.5px;color:var(--mut);margin-top:4px}
+.fi-m{display:grid;gap:14px}.fm b{display:flex;justify-content:space-between;gap:10px;font-size:13px}.fm b em{font-style:normal;color:var(--hd);font-size:15px}.fm .bar2{margin-top:6px}.fm small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.es{background:var(--th);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}.es-t{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.es-t b{font-size:14.5px;color:var(--hd)}.es-t span{font-size:12px;color:var(--mut)}.es p{margin:0;font-size:13.5px;font-weight:600}
+.fin{display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.fin>b{font-size:14.5px;color:var(--hd)}.fr{display:grid;grid-template-columns:96px 1fr 84px;gap:10px;align-items:center;font-size:13px}.fr em{font-style:normal;text-align:right;font-weight:700}.fin p{margin:0;font-size:13.5px;font-weight:600}
+.fi-l{margin:0;font-size:14px}.fi-n{margin:0;font-size:12px;color:var(--mut)}
+@keyframes dpop{from{opacity:0;transform:translateY(20px) scale(.95)}}@keyframes shine{to{transform:translateX(320%)}}@keyframes ringin{from{stroke-dashoffset:326.7}}
+@media(prefers-reduced-motion:no-preference){
+dialog#fi[open]{animation:dpop .38s cubic-bezier(.2,.8,.2,1)}dialog#fi[open]::backdrop{animation:fadein .3s}
+dialog#fi[open] .fi-h::after{animation:shine 1.3s .15s ease-out backwards}
+dialog#fi[open] .fi-b>*{animation:view .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms + 120ms)}
+.ring .rr{animation:ringin 1.1s .3s cubic-bezier(.2,.7,.2,1) backwards}.bar2 i{animation:grow .9s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.rg .rcd{animation:view .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}}
+@media(max-width:560px){.fi-top{grid-template-columns:1fr;justify-items:center}.fi-m{justify-self:stretch;width:100%}.fi-h h2{font-size:25px}.fr{grid-template-columns:84px 1fr 72px}}
+@media print{dialog#fi,#rc{display:none}}
+</style></head><body>
+<header><div class="brand"><span class="logo" aria-hidden="true">▶</span><div><h1>StreamView Analytics · Dashboard de decisión de contenidos</h1><p>ADY1104 Visualización de Datos · Examen Final Transversal · Catálogo 2010–2025</p></div></div>
+<div class="hb2"><button class="g" id="bt" type="button" aria-pressed="false" aria-label="Cambiar entre modo claro y oscuro"></button> <button class="g" id="bp">Modo presentación</button> <button class="g" id="bc">CSV filtrado</button> <button class="g" id="bf">PDF de la vista</button></div></header>
+<form class="bar" id="fl" onsubmit="return false" aria-label="Filtros"></form>
+<div id="st" role="status" aria-live="polite"></div>
+<div class="kp" id="kp"></div>
+<section id="cs" aria-label="Casos de decisión"><div class="cb"><b>Preguntas de negocio (cada una abre los gráficos que la responden):</b><span id="cbn"></span></div><div id="cc" class="cc" aria-live="polite"></div></section>
+<nav role="tablist" id="nv" aria-label="Vistas"></nav>
+<main id="mn" tabindex="-1"></main>
+<section id="rc" aria-label="Recomendaciones automáticas"></section>
+<dialog id="fi" aria-label="Ficha del título"></dialog>
+<script src="data.js"></script>
+<script>
+const GM={Comedy:'Comedia',Animation:'Animación',Thriller:'Suspenso',Action:'Acción',Crime:'Crimen',Family:'Familia',Mystery:'Misterio',Horror:'Terror','Action & Adventure':'Acción y aventura','Sci-Fi & Fantasy':'Ciencia ficción y fantasía',Adventure:'Aventura',Fantasy:'Fantasía','Science Fiction':'Ciencia ficción',Music:'Música',War:'Bélica',History:'Historia',Documentary:'Documental',Kids:'Infantil',Western:'Wéstern','War & Politics':'Guerra y política'};
+const CM={'United States of America':'EE.UU.',Japan:'Japón','South Korea':'Corea del Sur','United Kingdom':'Reino Unido',Canada:'Canadá',France:'Francia',Germany:'Alemania',Spain:'España',Belgium:'Bélgica',Philippines:'Filipinas',Mexico:'México',Italy:'Italia',Brazil:'Brasil',Russia:'Rusia',Turkey:'Turquía',Thailand:'Tailandia',Denmark:'Dinamarca','Sin país':'Sin país'};
+const R=SV.map(r=>({t:r[0],ti:r[1],y:r[2],g:r[3]?r[3].split(', ').map(x=>GM[x]||x):[],c:CM[r[4]]||r[4],l:r[5],p:r[6],v:r[7],n:r[8],d:r[9],b:r[10],r:r[11],s:r[12]}));
+const NT=R.length,TY=['Película','Serie'],CO=['#00527F','#D55E00'],$=i=>document.getElementById(i),T={card:'#fff',dark:0};R.forEach((r,i)=>r.id=i);
+function theme(t,redraw){document.documentElement.dataset.theme=t;const c=getComputedStyle(document.documentElement),g=k=>c.getPropertyValue(k).trim();CO[0]=g('--m');CO[1]=g('--s');T.card=g('--card');T.dark=t=='dark'?1:0;
+ const b=$('bt');if(b){b.textContent=T.dark?'☀️ Modo claro':'🌙 Modo oscuro';b.setAttribute('aria-pressed',T.dark?'true':'false')}if(redraw&&typeof draw=='function')draw()}
+theme(document.documentElement.dataset.theme);
+const S={s:'',t:'',g:'',c:'',l:'',a:2010,b:2025,m:0,q:'',k:'p',d:-1,pg:0,v:0};let F=[],V=[];
+const fmt=(x,d=0)=>x.toLocaleString('es-CL',{maximumFractionDigits:d,minimumFractionDigits:d});
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+const med=a=>{if(!a.length)return NaN;a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
+const cnt=(a,f)=>{const m=new Map();a.forEach(r=>[].concat(f(r)).forEach(k=>k&&m.set(k,(m.get(k)||0)+1)));return[...m].sort((x,y)=>y[1]-x[1])};
+const pear=(x,y)=>{const n=x.length,mx=avg(x),my=avg(y);let a=0,b=0,c=0;for(let i=0;i<n;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)**2;c+=(y[i]-my)**2}return a/Math.sqrt(b*c)};
+const smp=(a,n)=>{const k=Math.ceil(a.length/n);return a.filter((_,i)=>i%k==0)};
+const usd=n=>n<1e3?fmt(n):n>=1e9?fmt(n/1e9,1)+' mil M':n>=1e6?fmt(n/1e6,1)+' M':fmt(n/1e3)+' mil';
+const SR=R.filter(r=>r.v>0&&r.n>=100).map(r=>r.v).sort((a,b)=>a-b),SP=R.map(r=>r.p).sort((a,b)=>a-b);
+const pct=(a,x)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<x)lo=m+1;else hi=m}return Math.floor(100*lo/a.length)};
+const SEC=['Norteamérica','Europa','Asia Oriental','Hispano y Latam','Sur de Asia y Otros'];
+const svg=(w,h,b,l)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(l)}" font-family="system-ui,Segoe UI,sans-serif" font-size="12">${b}</svg>`;
+const tx=(x,y,t,a='start',e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="currentColor" ${e}>${E(t)}</text>`;
+
+function hbar(rows,cols,f,lab,nm,lw=150){const w=560,sn=cols.length,rh=sn*14+10,h=rows.length*rh+8,mx=Math.max(...rows.flatMap(r=>r[1]),1e-9);let b='';
+ rows.forEach((r,i)=>{const y=i*rh+4;b+=tx(lw-8,y+rh/2,r[0],'end');r[1].forEach((v,j)=>{const bw=(w-lw-64)*v/mx;
+ b+=`<rect class="bar" rx="4" x="${lw}" y="${y+j*14}" width="${bw}" height="12" fill="${cols[j]}"><title>${E(r[0]+(nm?' · '+nm[j]:'')+': '+f(v))}</title></rect>`+tx(lw+bw+4,y+j*14+10,f(v),'start','font-size="11"')})});return svg(w,h,b,lab)}
+const hc=k=>T.dark?[22+55*k,33+151*k,45+210*k].map(Math.round):[255-230*k,255-141*k,255-77*k].map(Math.round);
+const htx=k=>{const[r,g,b]=hc(k),L=(.2126*r+.7152*g+.0722*b)/255;return L>.55?'#0b1620':'#fff'};
+function heat(rows,cols,M,lab){const w=560,lw=140,cw=(w-lw)/cols.length,rh=30,h=rows.length*rh+44;let b='';
+ cols.forEach((c,j)=>b+=tx(lw+j*cw+cw/2,14,c.length>9?c.slice(0,8)+'.':c,'middle','font-size="10"'));const mx=Math.max(...M.flat(),1);
+ rows.forEach((r,i)=>{b+=tx(lw-6,40+i*rh+4,r,'end');cols.forEach((c,j)=>{const v=M[i][j],k=v/mx;
+ b+=`<rect class="cell" rx="5" x="${lw+j*cw+1}" y="${24+i*rh}" width="${cw-2}" height="${rh-2}" fill="rgb(${hc(k)})"><title>${E(r+' · '+c+': '+fmt(v,1)+'% de sus títulos')}</title></rect>`+tx(lw+j*cw+cw/2,43+i*rh,fmt(v),'middle',`font-size="11" fill="${htx(k)}"`)})});return svg(w,h,b,lab)}
+function scat(P,o){const w=560,h=330,L=o.L||56,B=38,T=8,Rm=26,tr=(v,l)=>l?Math.log10(v):v;const X=P.map(p=>tr(p[0],o.lx)),Y=P.map(p=>tr(p[1],o.ly));
+ let x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);if(o.lx){x0=Math.floor(x0);x1=Math.ceil(x1)}if(o.ly){y0=Math.floor(y0);y1=Math.ceil(y1)}else{y0=Math.floor(y0);y1=Math.ceil(y1)}
+ const sx=v=>L+(v-x0)/(x1-x0||1)*(w-L-Rm),sy=v=>T+(1-(v-y0)/(y1-y0||1))*(h-T-B),tk=(a,b,l)=>{const r=[];if(l)for(let i=a;i<=b;i++)r.push(i);else for(let i=a;i<=b;i+=Math.ceil((b-a)/6))r.push(i);return r};let b='';
+ tk(y0,y1,o.ly).forEach(v=>b+=`<line x1="${L}" x2="${w-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".16"/>`+tx(L-6,sy(v)+4,o.fy(v),'end','font-size="11"'));
+ tk(x0,x1,o.lx).forEach(v=>b+=tx(sx(v),h-B+16,o.fx(v),'middle','font-size="11"'));
+ if(o.diag){const a=Math.max(x0,y0),z=Math.min(x1,y1);b+=`<line x1="${sx(a)}" y1="${sy(a)}" x2="${sx(z)}" y2="${sy(z)}" stroke="currentColor" stroke-dasharray="5 4"/>`+tx(sx(a)+8,sy(a)-8,'Equilibrio: recaudación = presupuesto (1×)','start','font-size="11"')}
+ P.forEach((p,i)=>{const x=sx(X[i]),y=sy(Y[i]);b+=p[2]==CO[1]?`<path d="M${x} ${y-3.8}l3.5 6.2h-7z" fill="${p[2]}" fill-opacity=".6"><title>${E(p[3])}</title></path>`:`<circle cx="${x}" cy="${y}" r="2.6" fill="${p[2]}" fill-opacity=".6"><title>${E(p[3])}</title></circle>`});
+ b+=tx((L+w)/2,h-4,o.xl,'middle')+`<text transform="translate(12 ${h/2}) rotate(-90)" text-anchor="middle" fill="currentColor">${E(o.yl)}</text>`;return svg(w,h,b,o.lab)}
+function hist(ss,lab){const w=560,h=300,L=44,B=34,k=16,pc=ss.map(s=>{const a=Array(k).fill(0);s.v.forEach(v=>a[Math.min(k-1,Math.max(0,Math.floor((v-2)*2)))]++);return a.map(x=>100*x/(s.v.length||1))});
+ const mx=Math.max(...pc.flat(),1),gw=(w-L-8)/k,bh=v=>(h-B-8)*v/mx;let b='';[0,.5,1].forEach(f=>b+=tx(L-6,h-B-(h-B-8)*f+4,fmt(mx*f)+'%','end','font-size="11"'));
+ pc.forEach((a,j)=>a.forEach((v,i)=>b+=`<rect class="hb" rx="2" x="${L+i*gw+j*gw/2.2}" y="${h-B-bh(v)}" width="${gw/2.2-1}" height="${bh(v)}" fill="${ss[j].c}"><title>${E(ss[j].n+' · nota '+fmt(2+i/2,1)+'–'+fmt(2.5+i/2,1)+': '+fmt(v,1)+'%')}</title></rect>`));
+ for(let i=0;i<k;i+=2)b+=tx(L+i*gw+gw/2,h-B+16,fmt(2+i/2,1),'middle','font-size="11"');return svg(w,h,b+tx((L+w)/2,h-2,'Nota (vote_average)','middle'),lab)}
+function line(ss,a,z,lab){const w=560,h=300,L=44,B=34,y0=5,y1=8,sx=v=>L+(v-a)/((z-a)||1)*(w-L-14),sy=v=>10+(1-(v-y0)/(y1-y0))*(h-B-10);let b='';
+ for(let v=y0;v<=y1;v++)b+=`<line x1="${L}" x2="${w-14}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity=".16"/>`+tx(L-6,sy(v)+4,v,'end','font-size="11"');
+ for(let y=a;y<=z;y+=(z-a>8?3:1))b+=tx(sx(y),h-B+16,y,'middle','font-size="11"');
+ ss.forEach(s=>{const p=s.p.filter(q=>q[1]>=y0);b+=`<polyline pathLength="1" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="${s.c}" stroke-width="2.5" points="${p.map(q=>sx(q[0])+','+sy(q[1])).join(' ')}"/>`;
+ p.forEach(q=>{const f=q[0]==2025?T.card:s.c,x=sx(q[0]),y=sy(q[1]),tt=`<title>${E(s.n+' '+q[0]+': nota '+fmt(q[1],2)+' ('+fmt(q[2])+' títulos con votos)'+(q[0]==2025?' · provisional':''))}</title>`;b+=s.c==CO[1]?`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${f}" stroke="${s.c}" stroke-width="2">${tt}</rect>`:`<circle cx="${x}" cy="${y}" r="4" fill="${f}" stroke="${s.c}" stroke-width="2">${tt}</circle>`})});return svg(w,h,b,lab)}
+const leg=()=>`<span class="lg"><span style="color:${CO[0]}" aria-hidden="true"> ●</span> Película <span style="color:${CO[1]}" aria-hidden="true"> ▲</span> Serie</span>`;
+const ttl=(id,t,l)=>{const h=$(id)&&$(id).parentNode.querySelector('h3');if(h)h.innerHTML=E(t)+(l?leg():'')};
+const fg=(id,t,why,lim,x='')=>`<figure${x}><div class="fh"><h3>${t}</h3><button class="g" data-p="${id}" aria-label="Descargar PNG: ${E(t)}">PNG</button></div><div id="${id}"></div><figcaption><b>Por qué este gráfico:</b> ${why}<br><b>Límite:</b> ${lim}</figcaption></figure>`;
+const put=(id,h)=>{$(id).innerHTML=h||'<div class="em">Sin datos con los filtros actuales. Use «Restablecer» o amplíe la selección.</div>'};
+const info=(a,d)=>`<div class="info"><p><b>Audiencia:</b> ${a}</p><p><b>Decisión que apoya:</b> ${d}</p></div>`;
+const tp=(rows,n)=>rows.slice(0,n);
+
+function filt(){F=R.filter(r=>(!S.s||r.s==S.s)&&(S.t===''||r.t==S.t)&&(!S.g||r.g.includes(S.g))&&(!S.c||r.c==S.c)&&(!S.l||r.l==S.l)&&r.y>=S.a&&r.y<=S.b);V=F.filter(r=>r.v>0&&r.n>=S.m)}
+function kpis(){const gd=cnt(F,r=>r.g)[0],k=[[fmt(F.length),'títulos'],[fmt(new Set(F.map(r=>r.c)).size),'países'],[fmt(new Set(F.map(r=>r.l)).size),'idiomas'],[V.length?fmt(avg(V.map(r=>r.v)),2):'—','nota promedio (con votos)'],[F.length?fmt(med(F.map(r=>r.p)),1):'—','popularidad mediana'],[gd?gd[0]:'—','género dominante'+(gd?' ('+fmt(100*gd[1]/F.length,1)+'%)':'')],[V.length?fmt(100*V.filter(r=>r.v>=7).length/V.length)+'%':'—','alta valoración (nota ≥ 7,0)']];
+ $('kp').innerHTML=k.map(x=>`<div class="k"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('st').textContent=`Mostrando ${fmt(F.length)} de ${fmt(NT)} títulos · ${fmt(V.length)} con votos analizables (excluye ${fmt(F.filter(r=>r.v==0).length)} sin votos${S.m?' y notas con menos de '+S.m+' votos':''}).`}
+
+const VW=[
+{n:'1 · Visión global',f(){const p=cnt(F,r=>r.c),g=cnt(F,r=>r.g),l=cnt(F,r=>r.l),pl=F.filter(r=>!r.t).length;
+ return{h:info('Directorio y Gerencia General','Qué géneros, países e idiomas componen hoy el catálogo y dónde está concentrado.')+`<p class="ins">${F.length?`${fmt(pl)} películas y ${fmt(F.length-pl)} series. ${g[0]?g[0][0]+' está en el '+fmt(100*g[0][1]/F.length,1)+'% de los títulos; ':''}${p[0]?p[0][0]+' lidera con '+fmt(p[0][1])+' títulos ('+fmt(100*p[0][1]/F.length,1)+'%).':''}`:'Sin datos.'}</p><div class="gr">`+
+ fg('g1','Títulos por país principal (top 10)','Barras horizontales ordenadas: la posición sobre una escala común es la codificación más precisa para comparar magnitudes.','solo cuenta el primer país de cada título; los títulos sin país figuran como «Sin país».')+
+ fg('g2','Títulos por género (top 12)','Mismo criterio; un título con varios géneros cuenta en cada uno, por lo que no suman 100%.','los géneros son etiquetas de TMDB, no de consumo.')+
+ fg('g3','Idioma original (top 8)','Permite priorizar doblaje y subtitulado.','idioma original ≠ idioma que ven los usuarios.')+fg('g13','Idioma de los títulos mejor valorados','Barras ordenadas: muestran qué idiomas concentran los títulos con nota ≥ 7,5 y respaldan la decisión de doblaje.','la nota ≥ 7,5 con pocos votos es inestable (use «Votos mínimos»); idioma original ≠ idioma que ven los usuarios.')+'</div>',
+ d(){put('g1',tp(p,10).length&&hbar(tp(p,10).map(x=>[x[0],[x[1]]]),[CO[0]],fmt,'Títulos por país'));put('g2',g.length&&hbar(tp(g,12).map(x=>[x[0],[x[1]]]),[CO[0]],fmt,'Títulos por género'));put('g3',l.length&&hbar(tp(l,8).map(x=>[x[0],[x[1]]]),[CO[0]],fmt,'Títulos por idioma'));
+ if(p.length>1)ttl('g1',p[0][0]+' lidera con el '+fmt(100*p[0][1]/F.length,1)+'% de los títulos; '+p[1][0]+' le sigue con '+fmt(100*p[1][1]/F.length,1)+'%');
+ if(g.length>1)ttl('g2',g[0][0]+' está en el '+fmt(100*g[0][1]/F.length,1)+'% de los títulos, seguido de '+g[1][0]+' ('+fmt(100*g[1][1]/F.length,1)+'%)');
+ if(l.length)ttl('g3',l[0][0]+' es el idioma original del '+fmt(100*l[0][1]/F.length,1)+'% de los títulos');
+ const hv=V.filter(r=>r.v>=7.5),hl=cnt(hv,r=>r.l);put('g13',hl.length&&hbar(hl.slice(0,6).map(x=>[x[0],[x[1]]]),[CO[0]],fmt,'Idioma de los títulos con nota ≥ 7,5'));
+ if(hl.length)ttl('g13',fmt(100*hv.filter(r=>r.l!='Español').length/hv.length,1)+'% de los '+fmt(hv.length)+' títulos con nota ≥ 7,5 no tiene el español como idioma original')}}}},
+{n:'2 · Afinidad por sector',f(){const gs=cnt(F,r=>r.g).slice(0,8).map(x=>x[0]),ss=SEC.filter(s=>F.some(r=>r.s==s)),ob=ss.map(s=>V.filter(r=>r.s==s)),sv=ss.map(s=>avg(V.filter(r=>r.s==s).map(r=>r.v))),bi=sv.indexOf(Math.max(...sv.filter(x=>x==x)));
+ return{h:info('Contenidos y Adquisición (principal)','Qué sectores culturales y géneros evaluar para licencias nuevas o renovaciones.')+`<p class="ins">${bi>=0&&sv[bi]==sv[bi]?`Mejor nota media: ${ss[bi]} (${fmt(sv[bi],2)}, n = ${fmt(ob[bi].length)}).`:'Sin títulos con votos para comparar sectores.'}</p><div class="gr">`+
+ fg('g4','Mapa de calor: % de cada sector con cada género','Cruza dos variables categóricas; la intensidad de color muestra concentraciones y cada celda lleva su valor.','es un porcentaje por fila: compara composición, no volumen; el país principal define el sector.')+
+ fg('g5','Nota media por sector y formato (barras desde 0)','Barras agrupadas sobre la misma escala; partir desde 0 evita exagerar diferencias pequeñas.','las diferencias son de décimas; revise el n entre paréntesis antes de decidir.')+'</div>',
+ d(){const M=ss.map(s=>{const x=F.filter(r=>r.s==s);return gs.map(g=>100*x.filter(r=>r.g.includes(g)).length/x.length)});put('g4',ss.length&&gs.length&&heat(ss,gs,M,'Mapa de calor sector por género'));
+ if(ss.length>1&&gs.length>1){let bi2=0,bj=1,bk=0;M.forEach((row,i)=>row.forEach((v,j)=>{if(j>0){const k=v/(avg(M.map(q=>q[j]))||1);if(k>bk){bk=k;bi2=i;bj=j}}}));ttl('g4',ss[bi2]+' destaca en '+gs[bj]+': '+fmt(M[bi2][bj])+'% de sus títulos frente a '+fmt(avg(M.map(q=>q[bj])))+'% en promedio')}
+ put('g5',ss.length&&V.length&&hbar(ss.map(s=>[s+' (n='+fmt(V.filter(r=>r.s==s).length)+')',[0,1].map(t=>avg(V.filter(r=>r.s==s&&r.t==t).map(r=>r.v))||0)]),CO,x=>x?fmt(x,2):'s/d','Nota media por sector y formato',TY,205));$('g5').insertAdjacentHTML('afterbegin','<div class="lg">'+leg()+'</div>');if(bi>=0&&sv[bi]==sv[bi])ttl('g5',ss[bi]+' tiene la nota media más alta ('+fmt(sv[bi],2)+'); las diferencias entre sectores son de décimas')}}}},
+{n:'3 · Popularidad y valoración',f(){const r=V.length>2?pear(V.map(x=>x.p),V.map(x=>x.v)):NaN,ml=Math.max(S.m,100);
+ const row=(a,k)=>`<table><tr><th>Título</th><th>Formato</th><th>Año</th><th>${k}</th><th>Votos</th></tr>${a.map(x=>`<tr class="clk" data-id="${x.id}"><td><button type="button" class="tl" data-id="${x.id}">${E(x.ti)}</button></td><td>${TY[x.t]}</td><td>${x.y}</td><td>${k=='Nota'?fmt(x.v,1):fmt(x.p,0)}</td><td>${fmt(x.n)}</td></tr>`).join('')}</table>`;
+ return{h:info('Marketing','Qué promocionar para captar (popularidad) y qué recomendar (valoración).')+`<p class="ins">${r==r?`Correlación popularidad–nota: r = ${fmt(r,2)} (n = ${fmt(V.length)}). ${Math.abs(r)<.3?'Son medidas casi independientes: no se sustituyen.':'Existe asociación moderada; revisar por sector.'}`:'Sin datos suficientes.'}</p><div class="gr">`+
+ fg('g6','Popularidad vs. nota'+leg(),'Dispersión: muestra la relación entre dos variables continuas; el eje de popularidad es logarítmico por su rango.','muestra de ≈1.800 puntos para no saturar; la popularidad es un índice de TMDB, no reproducciones.')+
+ fg('g7','Distribución de notas (% de cada formato)'+leg(),'Histograma normalizado: compara la forma de la distribución, no solo el promedio.','las notas con pocos votos son inestables (use «Votos mínimos»).')+
+ fg('g8','Para captar: más populares','Lista ordenada: lectura exacta de nombres, que un gráfico no entrega. Clic en un título para ver su ficha.','popularidad medida en el momento de extracción.',' class="wide"')+
+ fg('g9','Para recomendar: mejor nota (≥ '+ml+' votos)','Misma lista, con umbral de votos para evitar notas inflables por pocos votantes. Clic en un título para ver su ficha.','umbral de '+ml+' votos fijado por criterio del equipo.',' class="wide"')+'</div>',
+ d(){const P=smp(V,1800).map(x=>[Math.max(x.p,.1),x.v,CO[x.t],`${x.ti} (${x.y}) · pop ${fmt(x.p,0)} · nota ${fmt(x.v,1)}`]);put('g6',P.length>1&&scat(P,{lx:1,xl:'Popularidad (escala logarítmica)',yl:'Nota',fx:v=>fmt(10**v),fy:v=>fmt(v,1),lab:'Dispersión popularidad vs nota'}));
+ put('g7',V.length&&hist([0,1].map(t=>({n:TY[t],c:CO[t],v:V.filter(x=>x.t==t).map(x=>x.v)})),'Histograma de notas'));
+ put('g8',F.length&&row([...F].sort((a,b)=>b.p-a.p).slice(0,8),'Popularidad'));put('g9',V.length&&row(V.filter(x=>x.n>=ml).sort((a,b)=>b.v-a.v).slice(0,8),'Nota'));
+ if(r==r)ttl('g6',(Math.abs(r)<.3?'Popularidad y nota casi no se relacionan':'Popularidad y nota se asocian')+' (r = '+fmt(r,2)+')',1);
+ const mf=t=>{const a=V.filter(x=>x.t==t).map(x=>x.v);return a.length?fmt(med(a),1):'s/d'};if(V.length)ttl('g7','Mediana de nota: series '+mf(1)+' vs películas '+mf(0),1);
+ const A=[...F].sort((a,b)=>b.p-a.p).slice(0,8),B=V.filter(x=>x.n>=ml).sort((a,b)=>b.v-a.v).slice(0,8);ttl('g8','Para captar: los más populares ('+B.filter(x=>A.includes(x)).length+' de 8 también están entre los mejor valorados)');ttl('g9','Para recomendar: mejores notas con respaldo de al menos '+ml+' votos')}}}},
+{n:'4 · Finanzas de películas',f(){const m=F.filter(r=>!r.t&&r.b>0&&r.r>0).map(r=>({...r,o:r.r/r.b})),n=m.length,tot=m.reduce((a,r)=>a+r.r,0),t10=[...m].sort((a,b)=>b.r-a.r).slice(0,Math.floor(n/10)).reduce((a,r)=>a+r.r,0);
+ const gg=cnt(m,r=>r.g).filter(x=>x[1]>=30).map(x=>[x[0]+' (n='+x[1]+')',[med(m.filter(r=>r.g.includes(x[0])).map(r=>r.o))]]).sort((a,b)=>b[1][0]-a[1][0]);
+ const kk=n?[[fmt(n),'películas con datos'],[usd(med(m.map(r=>r.b))),'presupuesto mediano'],[usd(med(m.map(r=>r.r))),'recaudación mediana'],[fmt(med(m.map(r=>r.o)),2)+'×','retorno mediano'],[fmt(100*m.filter(r=>r.o>=1).length/n)+'%','recupera su presupuesto']]:[];
+ return{h:info('Directorio y Contenidos','Usar el retorno histórico de taquilla como contexto —no como criterio único— para priorizar géneros.')+(n?`<div class="kp" style="padding:0 0 10px">${kk.map(x=>`<div class="k"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="ins">El 10% de películas con mayor recaudación reúne el ${fmt(100*t10/tot)}% del total (n = ${fmt(n)}, solo películas con presupuesto y recaudación informados). Es taquilla de cine, no ingreso por suscripción.</p>`:'<p class="ins">Los filtros actuales no incluyen películas con datos financieros (las series no los tienen).</p>')+'<div class="gr">'+
+ fg('g10','Presupuesto vs. recaudación (log–log)','Dispersión con ejes logarítmicos por la amplitud de valores y línea de equilibrio (1×): sobre la línea, la película recuperó su presupuesto.','solo '+fmt(100*n/Math.max(1,F.filter(r=>!r.t).length))+'% de las películas tiene estos datos (sesgo hacia producciones grandes); se omiten del gráfico montos menores a USD 10 mil, probables errores de captura.')+
+ fg('g11','Retorno mediano por género (n ≥ 30)','Barras ordenadas y mediana (no promedio), porque pocos éxitos extremos distorsionan la media.','géneros con pocas películas quedan fuera; el retorno histórico no predice el futuro.')+'</div>',
+ d(){put('g10',n>1&&scat(smp(m.filter(r=>r.b>=1e4&&r.r>=1e4),1500).map(r=>[r.b,r.r,CO[0],`${r.ti} (${r.y}) · presup. ${usd(r.b)} · recaud. ${usd(r.r)} · ${fmt(r.o,1)}×`]),{lx:1,ly:1,diag:1,L:70,xl:'Presupuesto (USD, log)',yl:'Recaudación (USD, log)',fx:v=>usd(10**v),fy:v=>usd(10**v),lab:'Presupuesto vs recaudación'}));
+ put('g11',gg.length&&hbar(gg.slice(0,12),[CO[0]],x=>fmt(x,2)+'×','Retorno mediano por género'));
+ if(n>1)ttl('g10',fmt(100*m.filter(r=>r.o>=1).length/n)+'% de las películas recupera su presupuesto (n = '+fmt(n)+')');
+ if(gg.length){const dr=gg.find(x=>x[0].startsWith('Drama'));ttl('g11',gg[0][0].split(' (')[0]+' lidera el retorno mediano ('+fmt(gg[0][1][0],2)+'×)'+(dr?' y Drama queda en '+fmt(dr[1][0],2)+'×':''))}}}}},
+{n:'5 · Tiempo y explorador',f(){const sf=y=>{const x=V.filter(r=>r.t==1&&r.y==y);return x.length?avg(x.map(r=>r.v)):NaN},ys=[...new Set(F.map(r=>r.y))].sort(),q=S.q.toLowerCase(),rs=F.filter(r=>!q||r.ti.toLowerCase().includes(q)||r.d.toLowerCase().includes(q)).sort((a,b)=>(a[S.k]>b[S.k]?1:a[S.k]<b[S.k]?-1:0)*S.d),pp=15,pgs=Math.max(1,Math.ceil(rs.length/pp));S.pg=Math.min(S.pg,pgs-1);
+ const H=[['ti','Título'],['t','Formato'],['y','Año'],['c','País'],['g','Género'],['v','Nota'],['n','Votos'],['p','Popularidad']];
+ return{h:info('Producto y Data & Analytics','Validar títulos concretos y la tendencia de calidad en el tiempo.')+'<p class="ins">'+((a,z)=>a!=z&&sf(a)==sf(a)&&sf(z)==sf(z)?'La nota media de las series pasa de '+fmt(sf(a),2)+' ('+a+') a '+fmt(sf(z),2)+' ('+z+'); ':'')(ys[0],ys.filter(y=>y<2025).pop())+'el volumen anual no se grafica porque la muestra tiene 1.000 títulos por formato y año.</p><div class="gr">'+
+ fg('g12','Nota media por año'+leg(),'Línea: comunica tendencia temporal; cada punto indica cuántos títulos con votos lo respaldan.','eje truncado (5–8) para ver la variación; 2025 (círculo vacío) es provisional por tener menos votos.',' class="wide"')+
+ `<figure class="wide"><div class="fh"><h3>Explorador de títulos <small style="font-weight:400;color:var(--mut);font-size:12.5px">· clic en un título para ver su ficha</small></h3><label>Buscar título o director<input id="sq" value="${E(S.q)}"></label></div><table><tr>${H.map(h=>`<th scope="col"><button data-k="${h[0]}">${h[1]}${S.k==h[0]?(S.d>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr>${rs.slice(S.pg*pp,S.pg*pp+pp).map(r=>`<tr class="clk" data-id="${r.id}"><td><button type="button" class="tl" data-id="${r.id}">${E(r.ti)}</button></td><td>${TY[r.t]}</td><td>${r.y}</td><td>${E(r.c)}</td><td>${E(r.g.slice(0,2).join(', '))}</td><td>${r.v?fmt(r.v,1):'—'}</td><td>${fmt(r.n)}</td><td>${fmt(r.p,1)}</td></tr>`).join('')}</table>`+
+ `<p>${fmt(rs.length)} resultados · página ${S.pg+1} de ${pgs} <button class="g" id="pv">Anterior</button> <button class="g" id="nx">Siguiente</button></p></figure></div>`,
+ d(){put('g12',V.length&&ys.length&&line([0,1].map(t=>({n:TY[t],c:CO[t],p:ys.map(y=>{const x=V.filter(r=>r.t==t&&r.y==y);return[y,avg(x.map(r=>r.v)),x.length]}).filter(q=>q[2])})),ys[0],ys[ys.length-1],'Nota media por año'));
+ {const s1=ys.filter(y=>y<2025),a=s1[0],z=s1[s1.length-1];if(s1.length>1&&sf(a)==sf(a)&&sf(z)==sf(z))ttl('g12','La nota media de las series '+(sf(z)>=sf(a)?'sube':'baja')+' de '+fmt(sf(a),2)+' en '+a+' a '+fmt(sf(z),2)+' en '+z,1)}
+ const q$=$('sq');if(q$)q$.oninput=e=>{S.q=e.target.value;S.pg=0;draw(1);const i=$('sq');i.focus();i.setSelectionRange(99,99)};
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.d=S.k==b.dataset.k?-S.d:1;S.k=b.dataset.k;draw(1)});
+ $('pv').onclick=()=>{S.pg=Math.max(0,S.pg-1);draw(1)};$('nx').onclick=()=>{S.pg=Math.min(pgs-1,S.pg+1);draw(1)}}}}}
+];
+function draw(){const v=VW[S.v].f();$('mn').innerHTML=v.h;v.d();focus();document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>png(b.dataset.p))}
+function all(){filt();kpis();draw();recs()}
+function nav(){$('nv').innerHTML=VW.map((v,i)=>`<button role="tab" id="t${i}" aria-selected="${i==S.v}" tabindex="${i==S.v?0:-1}">${v.n}</button>`).join('');
+ VW.forEach((_,i)=>{const b=$('t'+i);b.onclick=()=>{S.v=i;nav();draw()};b.onkeydown=e=>{const j=e.key=='ArrowRight'?(i+1)%VW.length:e.key=='ArrowLeft'?(i+VW.length-1)%VW.length:-1;if(j>=0){S.v=j;nav();draw();$('t'+j).focus()}}})}
+function opts(a){return'<option value="">Todos</option>'+a.map(x=>`<option>${E(x)}</option>`).join('')}
+function ctrl(){const yr=[];for(let y=2010;y<=2025;y++)yr.push(y);
+ const sel=(id,l,o)=>`<label>${l}<select id="${id}">${o}</select></label>`;
+ $('fl').innerHTML=sel('fs','Sector cultural',opts(SEC))+sel('ft','Formato','<option value="">Todos</option><option value="0">Películas</option><option value="1">Series</option>')+sel('fg','Género',opts(cnt(R,r=>r.g).map(x=>x[0])))+sel('fc','País principal',opts(cnt(R,r=>r.c).slice(0,40).map(x=>x[0])))+sel('fl2','Idioma original',opts(cnt(R,r=>r.l).slice(0,15).map(x=>x[0])))+
+ sel('fa','Desde',yr.map(y=>`<option>${y}</option>`).join(''))+sel('fb','Hasta',yr.map(y=>`<option ${y==2025?'selected':''}>${y}</option>`).join(''))+sel('fm','Votos mínimos (para notas)','<option value="0">Sin mínimo</option><option>10</option><option>50</option><option>100</option><option>500</option>')+'<button type="button" id="rs">Restablecer</button>';
+ const m={fs:'s',ft:'t',fg:'g',fc:'c',fl2:'l',fa:'a',fb:'b',fm:'m'};
+ Object.keys(m).forEach(i=>$(i).onchange=e=>{const v=e.target.value;S[m[i]]=['a','b','m'].includes(m[i])?+v:v;if(S.a>S.b){if(m[i]=='a')S.b=S.a;else S.a=S.b;$('fa').value=S.a;$('fb').value=S.b}S.pg=0;all()});
+ $('rs').onclick=()=>{Object.assign(S,{s:'',t:'',g:'',c:'',l:'',a:2010,b:2025,m:0,q:'',pg:0});FOC=[];ALL=false;CUR=-1;ctrl();nav();all();caseUI(-1);$('cc').innerHTML=''}}
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),999)}
+const hoy=()=>new Date().toISOString().slice(0,10);
+function png(id){const s=document.querySelector('#'+id+' svg');if(!s)return;const vb=s.viewBox.baseVal,h=Math.round(1200*vb.height/vb.width),cs=getComputedStyle(s.closest('figure')),x=new XMLSerializer().serializeToString(s).replace('<svg','<svg width="1200" height="'+h+'"').replace(/currentColor/g,cs.color),im=new Image();
+ im.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=h;const g=c.getContext('2d');g.fillStyle=cs.backgroundColor;g.fillRect(0,0,1200,h);g.drawImage(im,0,0,1200,h);c.toBlob(b=>dl(b,'streamview_'+id+'_'+hoy()+'.png'))};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)}
+$('bc').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';dl(new Blob(['\ufeff'+['Título,Formato,Año,País,Sector,Idioma,Géneros,Nota,Votos,Popularidad,Director,Presupuesto,Recaudación'].concat(F.map(r=>[q(r.ti),TY[r.t],r.y,q(r.c),q(r.s),r.l,q(r.g.join('; ')),r.v||'',r.n,r.p,q(r.d),r.b||'',r.r||''].join(','))).join('\n')],{type:'text/csv;charset=utf-8'}),'streamview_filtrado_'+hoy()+'.csv')};
+$('bf').onclick=()=>print();
+$('bt').onclick=()=>{const t=T.dark?'light':'dark';try{localStorage.setItem('sv-theme',t)}catch(e){}theme(t,1)};
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let u;try{u=localStorage.getItem('sv-theme')}catch(x){}if(!u)theme(e.matches?'dark':'light',1)})}catch(e){}
+let PT=null;window.onbeforeprint=()=>{if(T.dark){PT=1;theme('light',1)}};window.onafterprint=()=>{if(PT){PT=null;theme('dark',1)}};$('bp').onclick=()=>document.body.classList.toggle('pres');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Estado en español VERIFICADO (c: dub = doblaje al español latino · sub = solo subtítulos · no = sin español). f = fuente. Lo que no está aquí figura como "Sin verificar". */
+const ES0={
+'Parasite|2019':{c:'dub',f:'HBO Max Latinoamérica (doblaje latino)'},
+'Frieren: Beyond Journey\'s End|2023':{c:'dub',f:'Crunchyroll y HBO Max (doblaje latino)'},
+'The Apothecary Diaries|2023':{c:'dub',f:'Crunchyroll (doblaje al español)'},
+'The Good Bad Mother|2023':{c:'dub',f:'Netflix (audio Español Latinoamérica)'},
+'Reply 1988|2015':{c:'sub',f:'Netflix: audio solo coreano; subtítulos en español según el país'}};
+const lk=r=>r.ti+'|'+r.y,lget=r=>(ES0[lk(r)]||{}).c||'ver',lsrc=r=>(ES0[lk(r)]||{}).f||'';
+const LC={ver:'Sin verificar',sub:'Solo subtítulos · falta doblaje',dub:'Con doblaje al español',no:'Sin español'};
+const LH={ver:'Todavía no se confirmó si tiene doblaje o subtítulos en español.',sub:'Tiene subtítulos pero no doblaje: candidata a doblar.',dub:'Ya tiene doblaje al español: no requiere acción.',no:'No tiene español: candidata a subtitular o doblar.'};
+function ficha(id){const r=R[id],d=$('fi');if(!r)return;
+ const rated=r.v>0,ok=rated&&r.n>=100,pr=pct(SP,r.p),es=r.l=='Español',m=!r.t&&r.b>0&&r.r>0,nr=ok?pct(SR,r.v):0,L=lget(r);let vd='';
+ if(ok&&r.v>=8&&!es)vd=L=='sub'?'Joya con subtítulos y sin doblaje: la mejor candidata para doblar (nota '+fmt(r.v,1)+' con '+fmt(r.n)+' votos).':L=='dub'?'Joya que ya tiene doblaje al español: solo falta darle visibilidad.':'Joya sin español como idioma original: buen candidato a doblaje o subtítulos (nota '+fmt(r.v,1)+' con '+fmt(r.n)+' votos).';
+ else if(ok&&r.v>=7.5&&pr>=80)vd='Sirve para captar y para recomendar: es popular y está bien puntuado.';
+ else if(ok&&r.v>=7.5)vd='Muy bien puntuado y poco conocido: conviene recomendarlo más que promocionarlo.';
+ else if(ok&&pr>=80&&r.v<6.5)vd='Atrae público pero convence poco: promocionarlo con cuidado.';
+ else if(rated&&!ok)vd='Tiene menos de 100 votos: su nota todavía es inestable.';
+ else if(!rated)vd='Sin votos: no hay nota para evaluarlo.';
+ const P=[];if(vd)P.push(`<p class="fi-v">${E(vd)}</p>`);
+ P.push(`<div class="fi-top"><div class="ring" role="img" aria-label="${rated?'Nota '+fmt(r.v,1)+' de 10':'Sin nota'}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:${r.t?'var(--s)':'var(--m)'}"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient></defs><circle class="tr" cx="60" cy="60" r="52"/><circle class="rr" cx="60" cy="60" r="52" stroke="url(#rg1)" style="--off:${(326.7*(1-(rated?r.v:0)/10)).toFixed(1)}"/></svg><div><span class="rn">${rated?fmt(r.v,1):'—'}</span><small>${rated?'de 10':'sin votos'}</small></div></div><div class="fi-m"><div class="fm"><b>Popularidad <em>${fmt(r.p,1)}</em></b><span class="bar2"><i style="--w:${Math.max(2,pr)}%"></i></span><small>más popular que el ${pr}% del catálogo</small></div>`+
+  (ok?`<div class="fm"><b>Nota frente al catálogo <em>${nr}%</em></b><span class="bar2"><i style="--w:${Math.max(2,nr)}%"></i></span><small>${fmt(r.n)} votos · mejor que el ${nr}% de los títulos con 100 votos o más</small></div>`:`<div class="fm"><b>Nota frente al catálogo <em>—</em></b><small>${rated?fmt(r.n)+' votos: aún no es comparable (se necesitan 100)':'sin votos'}</small></div>`)+`</div></div>`);
+ if(es)P.push(`<div class="es"><div class="es-t"><b>Español</b><span>Idioma original del título</span></div><p>Está en español de origen.</p></div>`);else P.push(`<div class="es"><div class="es-t"><b>Español</b><span class="chip st-${L}">${LC[L]}</span></div><p>${LH[L]}</p>${lsrc(r)?`<span class="fi-n" style="margin:0">Fuente: ${E(lsrc(r))}.</span>`:''}</div>`);
+ if(!r.t){const hb=r.b>0,hr=r.r>0,mx=Math.max(r.b,r.r,1);P.push(`<div class="fin"><b>Taquilla</b><div class="fr"><span>Presupuesto</span><span class="bar2"><i style="--w:${hb?Math.max(2,100*r.b/mx):0}%;--c:var(--mut)"></i></span><em>${hb?usd(r.b):'Sin dato'}</em></div><div class="fr"><span>Recaudación</span><span class="bar2"><i style="--w:${hr?Math.max(2,100*r.r/mx):0}%"></i></span><em>${hr?usd(r.r):'Sin dato'}</em></div><p>${m?'Retorno '+fmt(r.r/r.b,1)+'× · '+(r.r>=r.b?'recuperó su presupuesto':'no recuperó su presupuesto'):'Retorno no calculable: TMDB no informa '+(!hb&&!hr?'presupuesto ni recaudación':!hb?'el presupuesto':'la recaudación')+' de esta película.'}</p></div>`)}
+ P.push(`<p class="fi-l"><b>Idioma original:</b> ${E(r.l)} · <b>${r.t?'Dirección/creación':'Director'}:</b> ${r.d?E(r.d):'Sin dato'}</p>`,`<p class="fi-n">Nota y popularidad vienen de TMDB, no de visualizaciones de StreamView. El idioma es el original del título, no el que ofrece hoy la plataforma.</p>`);
+ d.dataset.id=id;d.setAttribute('aria-label','Ficha de '+r.ti);
+ d.innerHTML=`<div class="fi-h ${r.t?'se':'mv'}"><span class="fi-yr" aria-hidden="true">${r.y}</span><button type="button" class="fi-x" id="fx" aria-label="Cerrar ficha">✕</button><span class="fi-k">${TY[r.t]} · ${E(r.c)} · ${E(r.s)}</span><h2>${E(r.ti)}</h2><div class="fg2">${r.g.map(x=>`<span class="chip">${E(x)}</span>`).join('')}</div></div><div class="fi-b">${P.map((h,j)=>h.replace(/^<(\w+)/,`<$1 style="--i:${j}"`)).join('')}</div>`;
+ const nv=d.querySelector('.rn');if(nv&&rated&&!RM){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-k,3);nv.textContent=fmt(r.v*e,1);if(k<1)requestAnimationFrame(f)})(t0)}
+ $('fx').onclick=()=>d.close();if(!d.open)d.showModal()}
+$('fi').onclick=e=>{if(e.target===$('fi'))$('fi').close()};
+$('fi').addEventListener('pointermove',e=>{const h=$('fi').querySelector('.fi-h');if(!h||RM)return;const b=h.getBoundingClientRect();h.style.setProperty('--mx',(e.clientX-b.left)+'px');h.style.setProperty('--my',(e.clientY-b.top)+'px')});
+let RCF='all';
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-id]');if(t&&!t.closest('dialog'))return ficha(+t.dataset.id);
+ const rf=e.target.closest('[data-rf]');if(rf){RCF=rf.dataset.rf;recs();return}
+ if(e.target.closest('#gr'))$('rc').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.rcd');if(!c||RM)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg')});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.rcd');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+const rcard=(r,gm,i)=>`<button type="button" class="rcd${r.t?' sr':''}" data-id="${r.id}" style="--i:${i}"><b>${E(r.ti)}</b><span class="mt">${TY[r.t]} · ${r.y} · ${E(r.c)}</span><span class="st"><strong>${r.v?fmt(r.v,1):'—'}</strong><span>nota</span><span>${fmt(r.n)} votos</span><span>pop. ${fmt(r.p,0)}</span></span><span class="bar2" aria-hidden="true"><i style="--w:${r.v*10}%"></i></span><span class="fg2"><span class="chip">${E(r.g.slice(0,2).join(', ')||'Sin género')}</span><span class="chip">Original: ${E(r.l)}</span>${gm?`<span class="chip st-${lget(r)}">${LC[lget(r)]}</span>`:''}</span><span class="go">Ver ficha ›</span></button>`;
+const REC=[
+[{t:'Hacen las dos cosas: populares y bien puntuados',s:'Nota 8,0 o más con 100 votos o más, ordenados por popularidad. La apuesta más segura para promocionar y recomendar a la vez.',l:()=>F.filter(r=>r.n>=100&&r.v>=8).sort((a,b)=>b.p-a.p).slice(0,6)},
+ {t:'Atraen público, pero decepcionan',s:'Muy populares con nota menor a 6,0 (100 votos o más): no usarlos como «lo mejor del catálogo».',l:()=>F.filter(r=>r.n>=100&&r.v>0&&r.v<6).sort((a,b)=>b.p-a.p).slice(0,3)}],
+[{t:'Series de Asia Oriental para probar',s:'Series con idioma original asiático, mejor nota y 100 votos o más. Cada tarjeta indica si ya tiene doblaje o solo subtítulos en español. Comprar pocas a modo de prueba y medir cuánta gente las mira.',gm:1,l:()=>F.filter(r=>r.t&&r.s=='Asia Oriental'&&r.l!='Inglés'&&r.l!='Español'&&r.v>0&&r.n>=100).sort((a,b)=>b.v-a.v).slice(0,6)}],
+null,
+[{t:'Joyas que no tienen el español como idioma original',s:'Nota 8,0 o más con 1.000 votos o más. El estado en español se verificó título por título en Netflix, Crunchyroll y HBO Max; las que dicen «Sin verificar» aún no se comprueban.',gm:1,l:()=>{const a=F.filter(r=>r.v>=8&&r.n>=1000&&r.l!='Español').sort((x,y)=>y.v-x.v||y.n-x.n);return[...a.filter(r=>!r.t).slice(0,6),...a.filter(r=>r.t).slice(0,6)].sort((x,y)=>y.v-x.v)}}]
+];
+function recs(){const c=$('rc'),g=CUR>=0&&REC[CUR];if(!g){c.innerHTML='';return}
+ c.innerHTML='<div class="rbox"><div class="rh"><h4 class="big">Recomendaciones automáticas · '+E(CS[CUR].n.replace(/^\d · /,''))+'</h4><span>Se recalculan con los filtros activos. Clic en un título para abrir su ficha.</span></div>'+g.map(x=>{let a=x.l(),ex='';
+  if(x.gm){const N={all:'Todas',sub:'Solo subtítulos (falta doblaje)',dub:'Ya con doblaje',ver:'Sin verificar'},mk=a.filter(r=>lget(r)!='ver').length;
+   ex=`<div class="seg" role="group" aria-label="Filtrar por estado en español" style="margin:4px 0 8px">${Object.keys(N).map(k=>`<button type="button" data-rf="${k}" aria-pressed="${RCF==k}">${N[k]}${k=='all'?' ('+a.length+')':' ('+a.filter(r=>lget(r)==k).length+')'}</button>`).join('')}</div><p class="fi-n" style="margin:0 0 12px">${mk} de ${a.length} con español verificado. Abra la ficha para ver la fuente.</p>`;
+   if(RCF!='all')a=a.filter(r=>lget(r)==RCF)}
+  return`<div class="rh"><h4>${E(x.t)}</h4><span>${E(x.s)}</span></div>`+ex+(a.length?`<div class="rg">${a.map((r,i)=>rcard(r,x.gm,i)).join('')}</div>`:'<div class="em">'+(x.gm&&RCF!='all'?'Ningún título de esta lista tiene ese estado verificado por ahora.':'Ningún título cumple el criterio con los filtros actuales.')+'</div>')}).join('')+'</div>'}
+const ROI=a=>med(a.filter(r=>!r.t&&r.b>0&&r.r>0).map(r=>r.r/r.b));
+const CS=[
+{n:'1 · Popular ≠ bien puntuado',a:'Marketing',d:'qué mostrar para atraer público y qué recomendar',x:'Menos recomendaciones basadas solo en popularidad.',val:'Prueba A/B de recomendaciones.',fig:['g6','g8','g9'],set:{v:2},c(){const r=pear(V.map(x=>x.p),V.map(x=>x.v)),A=[...F].sort((a,b)=>b.p-a.p).slice(0,8),B=V.filter(x=>x.n>=100).sort((a,b)=>b.v-a.v).slice(0,8);
+ return['Un título muy popular no siempre tiene buena nota: la relación entre ambas es casi nula ('+fmt(r,2)+' en una escala de 0 a 1).',(k=>'De los 8 títulos más populares, '+(k?'solo '+k+' están':'ninguno está')+' entre los 8 mejor puntuados (con 100 votos o más).')(B.filter(x=>A.includes(x)).length),'La popularidad viene de TMDB, una base pública de cine: no son visualizaciones reales de StreamView.','Promocionar lo popular para atraer público y recomendar lo mejor puntuado. Probarlo antes con dos grupos de usuarios.']}},
+{n:'2 · Series de Asia Oriental',a:'Contenidos y Adquisición',d:'qué series de Asia Oriental probar',x:'Mayor valoración media del catálogo y más diversidad.',val:'Comparar las visualizaciones del piloto con las del catálogo actual.',fig:['g4','g5'],set:{t:1,v:1},c(){const ok=R.filter(r=>r.v>0),sm=s=>avg(ok.filter(r=>r.s==s).map(r=>r.v)),o=SEC.filter(s=>s!='Asia Oriental').map(sm),a=ok.filter(r=>r.t&&r.s=='Asia Oriental'&&r.g.some(g=>g=='Animación'||g=='Misterio')),sa=avg(ok.filter(r=>r.t&&r.s=='Asia Oriental').map(r=>r.v));
+ return['Asia Oriental es la región mejor puntuada del catálogo: '+fmt(sm('Asia Oriental'),2)+' sobre 10 con todos los formatos (las demás, entre '+fmt(Math.min(...o),2)+' y '+fmt(Math.max(...o),2)+'); solo en series llega a '+fmt(sa,2)+'.','Sus series de animación y misterio llegan a '+fmt(avg(a.map(r=>r.v)),2)+' ('+fmt(a.length)+' títulos); el promedio de todas las series es '+fmt(avg(ok.filter(r=>r.t).map(r=>r.v)),2)+'.','Son diferencias pequeñas y las notas son del público de TMDB, no de nuestros suscriptores.','Comprar a modo de prueba algunas series de Asia Oriental y ver cuánta gente las mira antes de invertir más.']}},
+{n:'3 · Catálogo poco variado',a:'Directorio y Gerencia General',d:'qué metas de variedad fijar',x:'Compras más diversas y menos concentradas en un género, un país y un idioma.',val:'Medir la composición del catálogo en cada compra frente a las metas fijadas.',fig:['g2','g1'],set:{},c(){const g=cnt(F,r=>r.g),p=cnt(F,r=>r.c),l=cnt(F,r=>r.l),q=x=>fmt(100*x/F.length,1);
+ return['El catálogo tiene poca variedad: '+g[0][0]+' está en el '+q(g[0][1])+'% de los títulos, '+p[0][0]+' origina el '+q(p[0][1])+'% y el '+l[0][0].toLowerCase()+' es el idioma del '+q(l[0][1])+'%.','Después de '+g[0][0]+' viene '+g[1][0]+' ('+q(g[1][1])+'%). El segundo país, '+p[1][0]+', tiene solo el '+fmt(100*p[1][1]/p[0][1],1)+'% de los títulos de '+p[0][0].replace(/\.$/,'')+'.','Los géneros son etiquetas públicas (TMDB) y un título puede tener varios. Muestra qué hay, no qué se ve.','Fijar metas de variedad (géneros, países, idiomas) para las próximas compras y revisarlas con datos de visualizaciones.']}},
+{n:'4 · Títulos que faltan en español',a:'Contenidos y Adquisición',d:'qué títulos doblar o subtitular',x:'Mayor alcance de títulos de calidad.',val:'Tasa de reproducción de los títulos doblados o subtitulados.',fig:['g13'],set:{m:100,v:0},c(){const h=V.filter(r=>r.v>=7.5),a=R.filter(r=>r.v>=7.5),p=x=>fmt(100*x.filter(r=>r.l!='Español').length/x.length,1);
+ return['Casi todos los títulos mejor puntuados no están en español: '+p(h)+'% de '+fmt(h.length)+' (nota 7,5 o más y 100 votos o más).','Sin exigir mínimo de votos, la cifra es '+p(a)+'% de '+fmt(a.length)+' títulos: se mantiene.','Es el idioma original del título, no el que miran los usuarios; no hay datos de visualización.','Doblar o subtitular al español los mejor puntuados y medir si suben las visualizaciones.']}}
+];
+let FOC=[],ALL=false,CUR=-1;
+function focus(){const m=$('mn'),h=FOC.filter(id=>$(id));m.classList.toggle('fc',h.length>0&&!ALL);h.forEach(id=>$(id).parentNode.classList.add('hl'))}
+function caseUI(i){document.querySelectorAll('[data-c]').forEach(b=>{const on=+b.dataset.c===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('ca').hidden=i<0}
+function runCase(i){const c=CS[i];FOC=c.fig;ALL=false;CUR=i;RCF='all';Object.assign(S,{s:'',t:'',g:'',c:'',l:'',a:2010,b:2025,m:0,q:'',pg:0,v:0},c.set);[['fs','s'],['ft','t'],['fg','g'],['fc','c'],['fl2','l'],['fa','a'],['fb','b'],['fm','m']].forEach(([id,k])=>$(id).value=S[k]);nav();all();caseUI(i);
+ const t=c.c();$('ca').textContent='Ver todos los gráficos';$('cc').innerHTML=`<p class="cau"><b>Para:</b> ${c.a} · <b>Decide:</b> ${c.d}</p>`+['Qué ocurre','Qué lo sustenta','Qué lo limita','Qué decidir'].map((h,j)=>`<div><b>${j+1} · ${h}</b>${E(t[j])}</div>`).join('')+`<div class="ex"><b>5 · Impacto esperado (no medido)</b>${E(c.x)}<br><b style="display:inline;margin-top:6px">Cómo validarlo:</b> ${E(c.val)}</div>`+(REC[i]?'<p class="cau"><button type="button" class="g" id="gr">Ver recomendaciones al final de la página ↓</button></p>':'');
+ const e=$(FOC[0]);if(e)e.parentNode.scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('cbn').innerHTML=CS.map((c,i)=>`<button type="button" class="g" data-c="${i}" aria-pressed="false">${c.n}</button>`).join(' ')+' <button type="button" class="g" id="cl">Exploración libre</button> <button type="button" class="g" id="ca" hidden>Ver todos los gráficos</button>';
+$('ca').onclick=()=>{ALL=!ALL;$('ca').textContent=ALL?'Mostrar solo lo relevante':'Ver todos los gráficos';focus()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>runCase(+b.dataset.c));$('cl').onclick=()=>$('rs').click();
+ctrl();nav();all();theme(document.documentElement.dataset.theme);
+</script></body></html>
